@@ -1,0 +1,46 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card mt-3">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">{{ isEditMode ? 'Edit Task' : 'Create New Task' }}</h4>
+      </div>
+      <div class="card-body">
+        <div *ngIf="isLoading && isEditMode" class="text-center py-3">
+          Loading task...
+        </div>
+
+        <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading || !isEditMode">
+          
+          <div class="mb-3">
+            <label for="title" class="form-label">Task Title <span class="text-danger">*</span></label>
+            <input type="text" id="title" formControlName="title" class="form-control" 
+                   [ngClass]="{'is-invalid': taskForm.get('title')?.invalid && taskForm.get('title')?.touched}">
+            <div class="invalid-feedback" *ngIf="taskForm.get('title')?.hasError('required')">
+              Title is required.
+            </div>
+            <div class="invalid-feedback" *ngIf="taskForm.get('title')?.hasError('maxlength')">
+              Title cannot exceed 200 characters.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea id="description" formControlName="description" class="form-control" rows="3"></textarea>
+          </div>
+
+          <div class="mb-3 form-check" *ngIf="isEditMode">
+            <input type="checkbox" id="isCompleted" formControlName="isCompleted" class="form-check-input">
+            <label class="form-check-label" for="isCompleted">Mark as Completed</label>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <a routerLink="/tasks" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-success" [disabled]="taskForm.invalid || isLoading">
+              {{ isEditMode ? 'Update Task' : 'Save Task' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
